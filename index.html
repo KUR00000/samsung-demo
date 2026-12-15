@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samsung India | Mobile | Tablets | TV | Home Appliances</title>
+  <link rel="preconnect" href="https://images.samsung.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f4f4;
+      --surface-alt: #f7f7f7;
+      --ink: #000000;
+      --ink-muted: #555555;
+      --ink-subtle: #757575;
+      --border: #e5e5e5;
+      --border-strong: #d9d9d9;
+      --accent: #1428a0;
+      --accent-blue: #2189ff;
+      --focus-ring: #006bea;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --max-w: 1440px;
+      --header-h: 64px;
+      --radius-pill: 999px;
+      --radius-card: 16px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      overflow-x: clip;
+    }
+
+    img, picture, svg {
+      display: block;
+      max-inline-size: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100px;
+      inset-inline-start: 16px;
+      z-index: 999;
+      background: #000;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 12px;
+    }
+
+    /* Fallback for older browsers without :popover-open */
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       HEADER & PRIMARY NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 100;
+      background: #fff;
+      border-block-end: 1px solid #efefef;
+    }
+
+    .header-inner {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      block-size: var(--header-h);
+      padding-inline: clamp(16px, 2.2vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding-block: 6px;
+    }
+
+    .brand-logo svg {
+      inline-size: 108px;
+      block-size: 18px;
+      fill: #000;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+
+    .nav-list {
+      display: none;
+      align-items: center;
+      gap: clamp(2px, 0.8vw, 10px);
+      margin-inline-start: 12px;
+    }
+
+    .nav-item {
+      position: static;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-link:hover,
+    .nav-item:focus-within > .nav-link {
+      background: #f2f2f2;
+    }
+
+    /* Pure-CSS Mega Menu Dropdown */
+    .mega-panel {
+      display: none;
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      background: #fff;
+      border-block-start: 1px solid var(--border);
+      border-block-end: 1px solid var(--border-strong);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.1);
+      padding: 26px clamp(20px, 3vw, 40px) 32px;
+      z-index: 95;
+    }
+
+    .nav-item:hover > .mega-panel,
+    .nav-item:focus-within > .mega-panel {
+      display: block;
+    }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .mega-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-block-end: 14px;
+    }
+
+    .mega-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mega-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+      transition: color 0.15s ease, transform 0.15s ease;
+      display: inline-block;
+    }
+
+    .mega-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .mega-products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .mega-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 16px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mega-card:hover {
+      background: #eaeaea;
+      transform: translateY(-2px);
+    }
+
+    .mega-card img {
+      inline-size: 88px;
+      block-size: 88px;
+      object-fit: contain;
+    }
+
+    .mega-card span {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #111;
+    }
+
+    .header-utilities {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .utility-text-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-inline-end: 6px;
+    }
+
+    .utility-text-links a {
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .utility-text-links a:hover {
+      background: #f2f2f2;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 40px;
+      min-block-size: 40px;
+      border-radius: 50%;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f2f2f2;
+    }
+
+    .icon-btn svg {
+      inline-size: 21px;
+      block-size: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .menu-button {
+      anchor-name: --menu-button;
+    }
+
+    @media (min-width: 1080px) {
+      .nav-list,
+      .utility-text-links {
+        display: flex;
+      }
+
+      .menu-button {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1079px) {
+      :root {
+        --header-h: 56px;
+      }
+      .brand-logo svg {
+        inline-size: 96px;
+        block-size: 16px;
+      }
+    }
+
+    /* Native Popovers: Mobile Menu, Search, Account */
+    .mobile-menu-popover {
+      position: fixed;
+      inset: auto;
+      /* Fallback offset before anchor() for browsers without anchor positioning */
+      inset-block-start: 3.5rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 0;
+      inline-size: min(92dvw, 24rem);
+      max-inline-size: calc(100dvw - 1rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 4.5rem);
+      margin: 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 0 18px;
+      background: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      overflow: auto;
+    }
+
+    .mobile-menu-popover:not(:is(:popover-open, .\:popover-open)) {
+      display: none;
+    }
+
+    .mobile-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-end: 12px;
+      margin-block-end: 12px;
+      border-block-end: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .mobile-menu-links a:hover {
+      background: var(--surface);
+    }
+
+    .mobile-menu-links .divider {
+      margin-block: 8px;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .header-popover {
+      position: fixed;
+      inset: auto;
+      inset-block-start: var(--header-h);
+      inset-inline-end: clamp(12px, 3vw, 32px);
+      inline-size: min(92dvw, 420px);
+      max-block-size: calc(100dvh - 5rem);
+      margin: 8px 0 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+      overflow: auto;
+    }
+
+    .header-popover:not(:is(:popover-open, .\:popover-open)) {
+      display: none;
+    }
+
+    .search-popover {
+      inline-size: min(94dvw, 560px);
+      inset-inline: 50%;
+      translate: -50% 0;
+    }
+
+    .popover-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-block-end: 12px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-form input {
+      flex: 1;
+      min-inline-size: 0;
+      padding: 11px 16px;
+      border: 1.5px solid #ccc;
+      border-radius: var(--radius-pill);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .search-form input:focus {
+      border-color: #000;
+      outline: none;
+    }
+
+    .search-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-start: 14px;
+    }
+
+    .search-chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .search-chip:hover {
+      background: #e8e8e8;
+    }
+
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .account-list a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .account-list a:hover {
+      background: var(--surface);
+    }
+
+    .account-list .account-primary {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      border-radius: var(--radius-pill);
+      margin-block-end: 8px;
+    }
+
+    .account-list .account-primary:hover {
+      background: #2b2b2b;
+    }
+
+    [popover]::backdrop {
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    /* =====================================================================
+       SHARED CTA BUTTONS (SAMSUNG STYLE)
+       ===================================================================== */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cta--underline {
+      color: #000;
+      padding-block: 6px;
+      border-block-end: 1.5px solid #000;
+    }
+
+    .cta--underline:hover {
+      opacity: 0.7;
+    }
+
+    .cta--outlined {
+      color: #000;
+      border: 1.5px solid #000;
+      border-radius: var(--radius-pill);
+      padding: 9px 24px;
+      background: transparent;
+    }
+
+    .cta--outlined:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .cta--contained {
+      background: #000;
+      color: #fff;
+      border: 1.5px solid #000;
+      border-radius: var(--radius-pill);
+      padding: 9px 24px;
+    }
+
+    .cta--contained:hover {
+      background: #2b2b2b;
+      border-color: #2b2b2b;
+    }
+
+    /* =====================================================================
+       HERO & FULL-WIDTH FEATURE KEY VISUAL BANNERS
+       (Headlines are baked into Samsung's official artwork; overlays sit in
+        measured whitespace directly beneath each artwork's title.)
+       ===================================================================== */
+    .hero-kv {
+      position: relative;
+      max-inline-size: 1920px;
+      margin-inline: auto;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-kv picture,
+    .hero-kv img {
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    .hero-kv__overlay {
+      position: absolute;
+      inset-inline-start: 48.5%;
+      inline-size: 37%;
+      inset-block-start: 51%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .section-wrap {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+    }
+
+    .feature-kv {
+      position: relative;
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .feature-kv picture,
+    .feature-kv img {
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    .feature-kv__overlay {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 2;
+    }
+
+    .feature-kv__desc {
+      font-size: clamp(15px, 1.3vw, 20px);
+      font-weight: 500;
+      color: #000;
+      line-height: 1.35;
+    }
+
+    /* S26 Series Banner Overlay */
+    .feature-kv--s26 .feature-kv__overlay {
+      inset-inline-start: 4%;
+      inline-size: 35%;
+      inset-block-start: 60%;
+      align-items: center;
+    }
+
+    /* Vision AI TV Banner Overlay */
+    .feature-kv--tv .feature-kv__overlay {
+      inset-inline-start: 4.3%;
+      inset-block-start: 50%;
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    /* Bespoke AI Banner Overlay */
+    .feature-kv--bespoke .feature-kv__overlay {
+      inset-inline-start: 4.3%;
+      inset-block-start: 54.5%;
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    @media (max-width: 767px) {
+      .hero-kv__overlay {
+        inset-inline: 16px;
+        inline-size: auto;
+        inset-block-start: 26.8%;
+      }
+
+      .feature-kv--s26 .feature-kv__overlay {
+        inset-inline: 16px;
+        inline-size: auto;
+        inset-block-start: 27.5%;
+      }
+
+      .feature-kv--tv .feature-kv__overlay {
+        inset-inline: 16px;
+        inline-size: auto;
+        inset-block-start: 17.5%;
+        align-items: center;
+        text-align: center;
+      }
+
+      .feature-kv--bespoke .feature-kv__overlay {
+        inset-inline: 16px;
+        inline-size: auto;
+        inset-block-start: 25%;
+        align-items: center;
+        text-align: center;
+      }
+
+      .cta-row {
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+
+    /* =====================================================================
+       4-COLUMN PRODUCT FEATURE CARD GRIDS
+       ===================================================================== */
+    .feature-cards-section {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 24px clamp(16px, 2vw, 24px) 40px;
+    }
+
+    .feature-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .feature-card img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .feature-card img {
+        transition: transform 0.45s var(--ease-out);
+      }
+      .feature-card:hover img {
+        transform: scale(1.05);
+      }
+    }
+
+    .feature-card__title {
+      position: absolute;
+      inset-block-start: 20px;
+      inset-inline: 14px;
+      text-align: center;
+      font-size: clamp(15px, 1.3vw, 19px);
+      font-weight: 700;
+      color: #000;
+      line-height: 1.25;
+      z-index: 2;
+    }
+
+    .feature-card__cta {
+      position: absolute;
+      inset-block-end: 20px;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      z-index: 2;
+      font-size: 13px;
+      padding: 8px 22px;
+    }
+
+    .feature-card:hover .feature-card__cta {
+      background: #2b2b2b;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 1023px) {
+      .feature-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .feature-cards-section {
+        padding-inline: 0;
+        padding-block: 16px 28px;
+      }
+
+      .feature-cards-grid {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        touch-action: manipulation;
+        padding-inline: 16px;
+        scrollbar-width: none;
+      }
+
+      .feature-cards-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .feature-card {
+        flex: 0 0 74%;
+        scroll-snap-align: center;
+      }
+    }
+
+    /* =====================================================================
+       RECOMMENDED FOR YOU (CSS SCROLL-SNAP CAROUSEL)
+       ===================================================================== */
+    .recommended-section {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 36px clamp(16px, 2vw, 24px) 44px;
+    }
+
+    .section-heading {
+      font-size: clamp(24px, 2.4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #000;
+      margin-block-end: 24px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      padding-block-end: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #c4c4c4 transparent;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .carousel-track {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .rec-card {
+      flex: 0 0 clamp(235px, 21.5vw, 285px);
+      scroll-snap-align: start;
+      background: var(--surface);
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rec-card:hover {
+      background: #ececec;
+    }
+
+    .rec-card:target {
+      box-shadow: inset 0 0 0 2px #000;
+    }
+
+    .rec-card__badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .rec-card__media {
+      inline-size: 160px;
+      block-size: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-block: 4px;
+    }
+
+    .rec-card__media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .rec-card__media img {
+        transition: transform 0.35s var(--ease-out);
+      }
+      .rec-card:hover .rec-card__media img {
+        transform: scale(1.06);
+      }
+    }
+
+    .rec-card__title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .rec-card__sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-block-start: -8px;
+    }
+
+    .rec-card__actions {
+      margin-block-start: auto;
+      padding-block-start: 6px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .carousel-markers {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      margin-block-start: 14px;
+    }
+
+    /* Minimum 24x24 CSS px target size per WCAG 2.5.8; >= 3:1 contrast per WCAG 1.4.11 */
+    .carousel-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      padding: 7px;
+      border-radius: 50%;
+      background: #767676;
+      background-clip: padding-box;
+      border: 6px solid transparent;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .carousel-marker:hover,
+    .carousel-marker:focus-visible {
+      background: #000;
+      background-clip: padding-box;
+      transform: scale(1.18);
+    }
+
+    /* =====================================================================
+       EXPLORE THE STORIES
+       ===================================================================== */
+    .explore-section {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 24px clamp(16px, 2vw, 24px) 52px;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .explore-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .explore-card__img-wrap {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .explore-card__img-wrap img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .explore-card__img-wrap img {
+        transition: transform 0.45s var(--ease-out);
+      }
+      .explore-card:hover .explore-card__img-wrap img {
+        transform: scale(1.05);
+      }
+    }
+
+    .explore-card__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #000;
+      line-height: 1.3;
+    }
+
+    .explore-card:hover .explore-card__title {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .explore-section {
+        padding-inline: 0;
+      }
+
+      .explore-section .section-heading {
+        padding-inline: 16px;
+      }
+
+      .explore-grid {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        touch-action: manipulation;
+        padding-inline: 16px;
+        scrollbar-width: none;
+      }
+
+      .explore-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .explore-card {
+        flex: 0 0 68%;
+        scroll-snap-align: center;
+      }
+    }
+
+    /* =====================================================================
+       DISCLAIMERS
+       ===================================================================== */
+    .disclaimers {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 28px clamp(16px, 2vw, 24px) 32px;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .disclaimers p {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .disclaimers a {
+      text-decoration: underline;
+      color: #000;
+    }
+
+    /* =====================================================================
+       FOOTER (5-COLUMN DESKTOP + NATIVE <DETAILS> ACCORDION MOBILE)
+       ===================================================================== */
+    .site-footer {
+      border-block-start: 1px solid var(--border-strong);
+      background: #fff;
+      color: #000;
+    }
+
+    .footer-inner {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+    }
+
+    .footer-desktop-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-block-end: 1px solid var(--border-strong);
+    }
+
+    .footer-col {
+      padding: 26px 22px 32px;
+      border-inline-end: 1px solid var(--border);
+    }
+
+    .footer-col:last-child {
+      border-inline-end: 0;
+    }
+
+    .footer-col__heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin-block-end: 14px;
+    }
+
+    .footer-col__heading--spaced {
+      margin-block-start: 28px;
+    }
+
+    .footer-col__list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-col__list a {
+      font-size: 13px;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    .footer-col__list a:hover {
+      text-decoration: underline;
+      color: var(--accent);
+    }
+
+    /* Mobile Accordion (< 768px) */
+    .footer-mobile-accordions {
+      display: none;
+      border-block-end: 1px solid var(--border-strong);
+    }
+
+    .footer-acc__item {
+      border-block-end: 1px solid var(--border);
+    }
+
+    .footer-acc__item:last-child {
+      border-block-end: 0;
+    }
+
+    .footer-acc__trigger {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-acc__trigger::-webkit-details-marker {
+      display: none;
+    }
+
+    .footer-acc__trigger::after {
+      content: "";
+      inline-size: 9px;
+      block-size: 9px;
+      border-inline-end: 2px solid #000;
+      border-block-end: 2px solid #000;
+      rotate: 45deg;
+      transform-origin: center;
+      flex-shrink: 0;
+    }
+
+    .footer-acc__item[open] > .footer-acc__trigger::after {
+      rotate: -135deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .footer-acc__trigger::after {
+        transition: rotate 0.2s ease;
+      }
+    }
+
+    .footer-acc__item::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .footer-acc__item:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .footer-acc__item::details-content {
+        transition: block-size 0.28s ease, content-visibility 0.28s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .footer-acc__links {
+      padding: 2px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-acc__links a {
+      font-size: 13.5px;
+      color: #222;
+    }
+
+    @media (max-width: 900px) {
+      .footer-desktop-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .footer-col {
+        border-block-end: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .footer-desktop-grid {
+        display: none;
+      }
+      .footer-mobile-accordions {
+        display: block;
+      }
+    }
+
+    /* Footer Copyright, Address & Social Bar */
+    .footer-legal-box {
+      padding: 22px clamp(16px, 2vw, 24px);
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-legal-box p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .footer-legal-box a {
+      text-decoration: underline;
+      color: #000;
+    }
+
+    .footer-bottom-bar {
+      padding: 18px clamp(16px, 2vw, 24px) 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      font-size: 12.5px;
+    }
+
+    .footer-lang {
+      font-weight: 700;
+      padding-inline-end: 14px;
+      border-inline-end: 1px solid var(--border-strong);
+    }
+
+    .footer-bottom-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-social {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-social__label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .footer-social__icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-social__icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      color: #000;
+      transition: background-color 0.15s ease;
+    }
+
+    .footer-social__icons a:hover {
+      background: var(--surface);
+    }
+
+    .footer-social__icons svg {
+      inline-size: 18px;
+      block-size: 18px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ===================================================================
+       HEADER & NAVIGATION
+       =================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="https://www.samsung.com/in/" aria-label="Samsung India Home">
+        <svg viewBox="0 0 120 20" aria-hidden="true">
+          <text x="0" y="16" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="1.4">SAMSUNG</text>
+        </svg>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/offer/">Shop</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Offers &amp; Programs</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/offer/">Current Deals</a>
+                    <a href="https://www.samsung.com/in/buy-direct-get-more/">Buy Direct Get More</a>
+                    <a href="https://www.samsung.com/in/offer/samsung-care-plus/">Samsung Care+</a>
+                    <a href="https://www.samsung.com/in/offer/exchange/">Samsung Exchange</a>
+                    <a href="https://www.samsung.com/in/rewards/">Samsung Rewards</a>
+                    <a href="https://www.samsung.com/in/store/campus/">For Students &amp; Teachers</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/offer/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Shop_L1_Highlights_2-2.png?$300_208_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Samsung Shop</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/mobile/find-your-galaxy/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/Shop_L1_Highlights_2-3.png?$300_208_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Find your Galaxy</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/buy-direct-get-more/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Shop_L1_Highlights_2-4.png?$300_208_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Buy Direct Get More</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/offer/samsung-care-plus/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Shop_L1_Highlights_2-5.png?$300_208_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Samsung Care+</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/offer/exchange/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Shop_L1_Highlights_2-6.png?$300_208_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Samsung Exchange</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/rewards/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Shop_L1_Highlights_2-7.png?$300_208_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Samsung Rewards</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/smartphones/">Phones &amp; Tablets</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Galaxy Mobile</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/smartphones/galaxy-z-fold8-ultra/">Galaxy Z Fold8 Ultra</a>
+                    <a href="https://www.samsung.com/in/smartphones/galaxy-z-fold8/">Galaxy Z Fold8</a>
+                    <a href="https://www.samsung.com/in/smartphones/galaxy-z-flip8/">Galaxy Z Flip8</a>
+                    <a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">Galaxy S26 Ultra</a>
+                    <a href="https://www.samsung.com/in/tablets/galaxy-tab-s12/buy/">Galaxy Tab S12 Ultra</a>
+                    <a href="https://www.samsung.com/in/smartphones/all-smartphones/">All Smartphones</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8-ultra/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-2.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Z Fold8 Ultra</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-3.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Z Fold8</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/smartphones/galaxy-z-flip8/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-4.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Z Flip8</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-5.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy S26 Ultra</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-6_0930.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy S26 FE</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/tablets/galaxy-tab-s12/buy/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/New_Tablet_2-7.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Tab S12 Ultra</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/watches/">Wearables</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Watches, Buds &amp; Rings</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/watches/all-watches/">Galaxy Watch</a>
+                    <a href="https://www.samsung.com/in/audio-sound/all-audio-sound/">Galaxy Buds</a>
+                    <a href="https://www.samsung.com/in/rings/galaxy-ring/">Galaxy Ring</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/watches/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-2.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Watch Ultra2</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/watches/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-3.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Watch9</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/watches/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_No_XR_2-8.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Watch8 Classic</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/audio-sound/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-4.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Buds4 Pro</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/audio-sound/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-5.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Buds4</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/rings/galaxy-ring/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-6.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Ring</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/tvs/all-tvs/">TV &amp; AV</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Vision AI TVs</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/tvs/vision-ai-tv/">Vision AI TV</a>
+                    <a href="https://www.samsung.com/in/tvs/micro-rgb-tv/highlights/">Micro RGB</a>
+                    <a href="https://www.samsung.com/in/tvs/oled-tv/highlights/">OLED TV</a>
+                    <a href="https://www.samsung.com/in/lifestyle-tvs/the-frame/highlights/">The Frame</a>
+                    <a href="https://www.samsung.com/in/tvs/all-tvs/">All TVs</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/tvs/micro-rgb-tv/highlights/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/TV_Video__L1_Product_2-3.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Why Micro RGB</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/tvs/oled-tv/highlights/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/TV_Video__L1_Product_2-4.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Why OLED</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/lifestyle-tvs/the-frame/highlights/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/TV_Video__L1_Product_2-5.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Why The Frame</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/tvs/mini-led-tv/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/TV_Video__L1_Product_2-6.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Mini LED</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/movable-screens/the-movingstyle/lsm7f-27-inch-ua27lsm7fafxxl/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/TV_Video__L1_Product_2-7.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>The Movingstyle</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/home-appliances/bespoke-home/">Appliances</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Bespoke AI Home</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/refrigerators/all-refrigerators/">Refrigerators</a>
+                    <a href="https://www.samsung.com/in/washers-and-dryers/all-washers-and-dryers/">Washing Machines</a>
+                    <a href="https://www.samsung.com/in/air-conditioners/all-air-conditioners/">Air Conditioners</a>
+                    <a href="https://www.samsung.com/in/cooking-appliances/all-cooking-appliances/">Microwave Ovens</a>
+                    <a href="https://www.samsung.com/in/dishwashers/all-dishwashers/">Dishwashers</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/home-appliances/buying-guide/refrigerator-buying-guide/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Appliances__L1_Product_2-2.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Refrigerator Buying Guide</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/home-appliances/buying-guide/washing-machine-buying-guide/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Appliances__L1_Product_2-3.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Laundry Buying Guide</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/home-appliances/buying-guide/microwaves/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Appliances__L1_Product_2-6.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Microwave Buying Guide</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/air-conditioners/ac-buying-guide/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Appliances__L1_Product_2-7.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>AC Buying Guide</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/audio-devices/all-audio-devices/">Audio</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Sound Devices</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/audio-devices/soundbar/q990h-black-hw-q990h-xl/">Q-Series Soundbars</a>
+                    <a href="https://www.samsung.com/in/audio-devices/soundbar/b650f-black-hw-b650f-xl/">B-Series Soundbars</a>
+                    <a href="https://www.samsung.com/in/audio-devices/all-audio-devices/">All Sound Devices</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/audio-devices/soundbar/q990h-black-hw-q990h-xl/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Audio__L1_Product_2-2.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Premium Soundbar Q990H</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/audio-devices/soundbar/b650f-black-hw-b650f-xl/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Audio__L1_Product_2-4.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Basic Soundbar B650F</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/audio-devices/all-audio-devices/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Audio__L1_Product_2-5.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Music Studio LS50H</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://www.samsung.com/in/monitors/all-monitors/">PC &amp; Monitors</a>
+            <div class="mega-panel">
+              <div class="mega-grid">
+                <div>
+                  <p class="mega-col-title">Computing &amp; Storage</p>
+                  <div class="mega-links">
+                    <a href="https://www.samsung.com/in/computers/all-computers/">Galaxy Book</a>
+                    <a href="https://www.samsung.com/in/monitors/all-monitors/">Monitors</a>
+                    <a href="https://www.samsung.com/in/memory-storage/all-memory-storage/">Memory &amp; Storage</a>
+                  </div>
+                </div>
+                <div class="mega-products">
+                  <a class="mega-card" href="https://www.samsung.com/in/computers/galaxy-book/galaxy-book6-ultra-ultra-7-32gb-1tb-np960ujh-xg3in/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/PC_Monitors__L1_Product_2-2.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Book6 Ultra</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/computers/galaxy-book/galaxy-book6-pro-ultra-x7-32gb-1tb-np940xjg-kg6in/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/PC_Monitors__L1_Product_2-3.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Galaxy Book6 Pro</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/monitors/odyssey-gaming-monitor/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/PC_Monitors__L1_Product_2-4.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>Odyssey Gaming Monitor</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/monitors/viewfinity-high-resolution-monitor/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/PC_Monitors__L1_Product_2-5.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>ViewFinity High Resolution</span>
+                  </a>
+                  <a class="mega-card" href="https://www.samsung.com/in/memory-storage/nvme-ssd/9100-pro-8tb-nvme-pcie-gen-5-mz-vap8t0bw/">
+                    <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/PC_Monitors__L1_Product_2-6.png?$176_176_PNG$" alt="" width="88" height="88" fetchpriority="low" loading="lazy">
+                    <span>9100 Pro PCIe 5.0 NVMe SSD</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-utilities">
+        <div class="utility-text-links">
+          <a href="https://www.samsung.com/in/support/">Support</a>
+          <a href="https://www.samsung.com/in/business/">For Business</a>
+        </div>
+
+        <button class="icon-btn" type="button" popovertarget="search-popover" popovertargetaction="toggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <a class="icon-btn" href="https://www.samsung.com/in/cart/" aria-label="Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.4"></circle>
+            <circle cx="18" cy="20" r="1.4"></circle>
+            <path d="M2 3h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.4a1.5 1.5 0 0 0 1.4-1.1L21 7H6.2"></path>
+          </svg>
+        </a>
+
+        <button class="icon-btn" type="button" popovertarget="account-popover" popovertargetaction="toggle" aria-label="Log in or Sign up">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-button" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Native Mobile Popover Navigation -->
+    <nav id="mobile-nav" class="mobile-menu-popover" popover="auto" aria-label="Mobile Navigation">
+      <div class="mobile-menu-head">
+        <span>Menu</span>
+        <button class="icon-btn" type="button" popovertarget="mobile-nav" popovertargetaction="hide" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="https://www.samsung.com/in/offer/">Shop <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/smartphones/">Phones &amp; Tablets <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/watches/">Wearables <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/tvs/all-tvs/">TV &amp; AV <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/home-appliances/bespoke-home/">Appliances <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/audio-devices/all-audio-devices/">Audio <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/monitors/all-monitors/">PC &amp; Monitors <span>&#8250;</span></a>
+        <div class="divider"></div>
+        <a href="https://www.samsung.com/in/support/">Support <span>&#8250;</span></a>
+        <a href="https://www.samsung.com/in/business/">For Business <span>&#8250;</span></a>
+      </div>
+    </nav>
+
+    <!-- Native Search Popover -->
+    <div id="search-popover" class="header-popover search-popover" popover="auto" role="dialog" aria-label="Search Samsung India">
+      <p class="popover-title">Search Samsung India</p>
+      <form class="search-form" action="https://www.samsung.com/in/search/" method="get">
+        <label class="sr-only" for="samsung-search-input">Search products</label>
+        <input id="samsung-search-input" type="search" name="searchvalue" placeholder="Search Galaxy Z Fold8, S26 Ultra, Vision AI TV...">
+        <button class="cta cta--contained" type="submit">Search</button>
+      </form>
+      <div class="search-chips">
+        <a class="search-chip" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8/">Galaxy Z Fold8</a>
+        <a class="search-chip" href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">Galaxy S26 Ultra</a>
+        <a class="search-chip" href="https://www.samsung.com/in/tvs/vision-ai-tv/">Vision AI TV</a>
+        <a class="search-chip" href="https://www.samsung.com/in/home-appliances/bespoke-home/">Bespoke AI</a>
+        <a class="search-chip" href="https://www.samsung.com/in/watches/">Galaxy Watch Ultra2</a>
+      </div>
+    </div>
+
+    <!-- Native Account Popover -->
+    <div id="account-popover" class="header-popover" popover="auto" role="dialog" aria-label="Samsung Account Menu">
+      <div class="account-list">
+        <a class="account-primary" href="https://www.samsung.com/in/mypage/">Log-In / Sign-Up</a>
+        <a href="https://www.samsung.com/in/rewards/">Exclusive Benefits with a Samsung Account</a>
+        <a href="https://www.samsung.com/in/mypage/orders/">My Orders</a>
+        <a href="https://www.samsung.com/in/mypage/myproducts/">My Products</a>
+        <a href="https://www.samsung.com/in/rewards/">Samsung Rewards</a>
+        <a href="https://www.samsung.com/in/support/">Digital Service Center</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         SECTION 0: HERO KEY VISUAL (LCP IMAGE)
+         ================================================================= -->
+    <section class="hero-kv" aria-labelledby="hero-fold8-heading">
+      <h1 id="hero-fold8-heading" class="sr-only">The all-new Galaxy Z Fold8 Ultra | Galaxy Z Fold8 | Galaxy Z Flip8</h1>
+      <picture>
+        <source media="(max-width: 767px)" srcset="https://images.samsung.com/is/image/samsung/assets/in/HOME_Hero-KV_Galaxy-Z_Fold8-Z-Fold8-Z-Flip8_MO_With-Z_720x1248.webp?$720_N_IMG$">
+        <img
+          src="https://images.samsung.com/is/image/samsung/assets/in/HOME_Hero-KV_Galaxy-Z_Fold8-Z-Fold8-Z-Flip8_PC_With-Z_1920x1080.webp?$1920_N_IMG$"
+          alt="The all-new Galaxy Z Fold8 Ultra in Violet Shadow, Galaxy Z Fold8 in Lavender, and Galaxy Z Flip8 held in hands"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        >
+      </picture>
+      <div class="hero-kv__overlay">
+        <div class="cta-row">
+          <a class="cta cta--underline" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8/" aria-label="Learn more Galaxy Z Fold8 features">Learn more</a>
+          <a class="cta cta--outlined" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8/buy/" aria-label="Buy Galaxy Z Fold8">Buy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 1: GALAXY S26 SERIES FEATURE KV
+         ================================================================= -->
+    <section class="feature-kv feature-kv--s26" aria-labelledby="s26-heading">
+      <h2 id="s26-heading" class="sr-only">Welcome the newest member to Galaxy S26 Series — Galaxy AI</h2>
+      <picture>
+        <source media="(max-width: 767px)" srcset="https://images.samsung.com/is/image/samsung/assets/in/home/2608/Galaxy-S26-Series_HOME_Feature-KV_MO_720x1120_LTR.jpg?$720_N_JPG$">
+        <img
+          src="https://images.samsung.com/is/image/samsung/assets/in/home/2608/Galaxy-S26-Series_HOME_Feature-KV_PC_1440x810_LTR.jpg?$1440_N_JPG$"
+          alt="Rear view of four Galaxy S26 series devices including S26 FE, S26, S26+ and Cobalt Violet Galaxy S26 Ultra with S Pen"
+          width="1440"
+          height="810"
+          loading="lazy"
+        >
+      </picture>
+      <div class="feature-kv__overlay">
+        <div class="cta-row">
+          <a class="cta cta--underline" href="https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/" aria-label="Learn more about Galaxy S26 Series">Learn more</a>
+          <a class="cta cta--outlined" href="https://www.samsung.com/in/smartphones/galaxy-s26/buy/?modelCode=SM-S741BLGCINS" aria-label="Buy Galaxy S26 Series">Buy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2: MOBILE & TABLETS 4-COLUMN FEATURE CARDS
+         ================================================================= -->
+    <section class="feature-cards-section" aria-label="Featured Mobile and Tablets">
+      <div class="feature-cards-grid">
+        <a class="feature-card" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8/buy/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/HOME_Feature-Card_Galaxy-Z-Fold8_560x560.jpg?$560_560_JPG$" alt="Galaxy Z Fold8" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Galaxy Z Fold8</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/smartphones/galaxy-z-flip8/buy/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/HOME_Feature-Card_Galaxy-Z-Flip8_560x560.jpg?$560_560_JPG$" alt="Galaxy Z Flip8" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Galaxy Z Flip8</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/tablets/galaxy-tab-s12/buy/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/HOME_TS12_Feature-Card_560x560.jpg?$560_560_JPG$" alt="Galaxy Tab S12 Ultra" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Galaxy Tab S12 Ultra</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/smartphones/galaxy-s26/buy/?modelCode=SM-S741BLGCINS">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/home/2608/HOME_Feature-Card_Galaxy-S26-FE_560x560.jpg?$560_560_JPG$" alt="Galaxy S26 FE" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Galaxy S26 FE</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: SAMSUNG VISION AI TV FEATURE KV
+         ================================================================= -->
+    <section class="feature-kv feature-kv--tv" aria-labelledby="vision-ai-heading">
+      <h2 id="vision-ai-heading" class="sr-only">Samsung Vision AI TV</h2>
+      <picture>
+        <source media="(max-width: 767px)" srcset="https://images.samsung.com/is/image/samsung/assets/in/home/2026-2/2026-main-kv-feature-kv-mo-no-text.jpg?$720_N_JPG$">
+        <img
+          src="https://images.samsung.com/is/image/samsung/assets/in/home/2026-2/2026-main-kv-feature-kv-pc-no-text.jpg?$1440_N_JPG$"
+          alt="Samsung Vision AI lineup featuring Micro RGB, Mini LED, The Movingstyle, The Frame, and OLED TVs — 20 Years Global No.1 TV"
+          width="1440"
+          height="810"
+          loading="lazy"
+        >
+      </picture>
+      <div class="feature-kv__overlay">
+        <p class="feature-kv__desc">Answering your passions</p>
+        <div class="cta-row">
+          <a class="cta cta--underline" href="https://www.samsung.com/in/tvs/vision-ai-tv/" aria-label="Learn more about Samsung Vision AI TV">Learn more</a>
+          <a class="cta cta--outlined" href="https://www.samsung.com/in/tvs/all-tvs/" aria-label="View all TVs">View all</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4: TV, AUDIO & MONITORS 4-COLUMN FEATURE CARDS
+         ================================================================= -->
+    <section class="feature-cards-section" aria-label="Featured TV, Audio and Monitors">
+      <div class="feature-cards-grid">
+        <a class="feature-card" href="https://www.samsung.com/in/tvs/micro-rgb/r95h-75-inch-4k-smart-tv-mra75r95hxuxxl/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/home/2026-2/feature-cards/28-05/MRA75R95HXUXXL.jpg?$560_560_JPG$" alt="Micro RGB" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Micro RGB</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/lifestyle-tvs/the-frame/ls03he-65-inch-the-frame-smart-tv-qa65ls03heulxl/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/home/2026-2/feature-cards/28-05/QA65LS03HEULXL.jpg?$560_560_JPG$" alt="The Frame" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">The Frame</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/audio-devices/soundbar/q990h-black-hw-q990h-xl/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/home/2026-2/feature-cards/28-05/HW-Q990H-XL.jpg?$560_560_JPG$" alt="Q-Series Soundbar" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Q-Series Soundbar</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/monitors/gaming/odyssey-oled-g8-g80sh-27-inch-4k-uhd-240hz-ls27hg800swxxl/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/LS27HG800SW_Featured_cards_560x560-1.jpg?$560_560_JPG$" alt="Odyssey OLED G8" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Odyssey OLED G8</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5: BESPOKE AI HOME APPLIANCES FEATURE KV
+         ================================================================= -->
+    <section class="feature-kv feature-kv--bespoke" aria-labelledby="bespoke-heading">
+      <h2 id="bespoke-heading" class="sr-only">Bespoke AI Home Appliances</h2>
+      <picture>
+        <source media="(max-width: 767px)" srcset="https://images.samsung.com/is/image/samsung/assets/in/home/26-da-bespoke-ai-home-feature-kv-s-w-asia-mo1.jpg?$720_N_JPG$">
+        <img
+          src="https://images.samsung.com/is/image/samsung/assets/in/home/26-da-bespoke-ai-home-feature-kv-s-w-asia-pc1.jpg?$1440_N_JPG$"
+          alt="Bespoke AI WindFree AC, AI Front Load Washer Dryer, and Double Door Refrigerator"
+          width="1440"
+          height="810"
+          loading="lazy"
+        >
+      </picture>
+      <div class="feature-kv__overlay">
+        <p class="feature-kv__desc">Enabling Better Living</p>
+        <div class="cta-row">
+          <a class="cta cta--underline" href="https://www.samsung.com/in/home-appliances/bespoke-home/" aria-label="Learn more about Bespoke AI">Learn more</a>
+          <a class="cta cta--outlined" href="https://www.samsung.com/in/refrigerators/all-refrigerators/" aria-label="Buy Bespoke AI appliances">Buy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 6: HOME APPLIANCES 4-COLUMN FEATURE CARDS
+         ================================================================= -->
+    <section class="feature-cards-section" aria-label="Featured Home Appliances">
+      <div class="feature-cards-grid">
+        <a class="feature-card" href="https://www.samsung.com/in/refrigerators/all-refrigerators/?french-door+side-by-side/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/home/250807/1.png?$560_560_PNG$" alt="Bespoke AI Refrigerator" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Bespoke AI Refrigerator</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/washers-and-dryers/washer-dryer-combo/12-7-kg-front-load-washer-dryer-combo-ai-wash-12kg-black-wd12fb8b94gbtl/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/ux3/home/MDDA_Feature_Card2_560X560.jpg?$560_560_JPG$" alt="Bespoke AI Washer Dryer" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Bespoke AI Washer Dryer</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/refrigerators/double-door/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/Bespoke_AI_REF_Feature_Card.jpg?$560_560_JPG$" alt="Bespoke AI Double Door" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Bespoke AI Double Door</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+        <a class="feature-card" href="https://www.samsung.com/in/air-conditioners/all-air-conditioners/?bespoke-ai-windfree-ac/">
+          <img src="https://images.samsung.com/is/image/samsung/assets/in/Airconditioner.jpg?$560_560_JPG$" alt="Bespoke AI WindFree AC" width="560" height="560" loading="lazy">
+          <span class="feature-card__title">Bespoke AI WindFree AC</span>
+          <span class="cta cta--contained feature-card__cta">Buy</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 7: RECOMMENDED FOR YOU CAROUSEL
+         ================================================================= -->
+    <section class="recommended-section" aria-roledescription="carousel" aria-labelledby="recommended-heading">
+      <h2 id="recommended-heading" class="section-heading">Recommended for you</h2>
+
+      <div class="carousel-track" tabindex="0" role="group" aria-label="Recommended products">
+        <article id="rec-1" class="rec-card" role="group" aria-roledescription="slide" aria-label="1 of 6">
+          <span class="rec-card__badge">New</span>
+          <div class="rec-card__media">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-2.png?$176_176_PNG$" alt="Galaxy Z Fold8 Ultra" width="176" height="176" loading="lazy">
+          </div>
+          <h3 class="rec-card__title">Galaxy Z Fold8 Ultra</h3>
+          <p class="rec-card__sub">Violet Shadow · 512 GB</p>
+          <div class="rec-card__actions">
+            <a class="cta cta--contained" href="https://www.samsung.com/in/smartphones/galaxy-z-fold8-ultra/">Buy now</a>
+          </div>
+        </article>
+
+        <article id="rec-2" class="rec-card" role="group" aria-roledescription="slide" aria-label="2 of 6">
+          <span class="rec-card__badge">Galaxy AI</span>
+          <div class="rec-card__media">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Phones_Tablets_L1_Product_2-5.png?$176_176_PNG$" alt="Galaxy S26 Ultra" width="176" height="176" loading="lazy">
+          </div>
+          <h3 class="rec-card__title">Galaxy S26 Ultra</h3>
+          <p class="rec-card__sub">Cobalt Violet · S Pen Built-in</p>
+          <div class="rec-card__actions">
+            <a class="cta cta--contained" href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">Buy now</a>
+          </div>
+        </article>
+
+        <article id="rec-3" class="rec-card" role="group" aria-roledescription="slide" aria-label="3 of 6">
+          <span class="rec-card__badge">New</span>
+          <div class="rec-card__media">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-2.png?$176_176_PNG$" alt="Galaxy Watch Ultra2" width="176" height="176" loading="lazy">
+          </div>
+          <h3 class="rec-card__title">Galaxy Watch Ultra2</h3>
+          <p class="rec-card__sub">Titanium · Dual-Frequency GPS</p>
+          <div class="rec-card__actions">
+            <a class="cta cta--contained" href="https://www.samsung.com/in/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-sm-l705fzsains/">Buy now</a>
+          </div>
+        </article>
+
+        <article id="rec-4" class="rec-card" role="group" aria-roledescription="slide" aria-label="4 of 6">
+          <span class="rec-card__badge">Bestseller</span>
+          <div class="rec-card__media">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-4.png?$176_176_PNG$" alt="Galaxy Buds4 Pro" width="176" height="176" loading="lazy">
+          </div>
+          <h3 class="rec-card__title">Galaxy Buds4 Pro</h3>
+          <p class="rec-card__sub">Adaptive ANC · Hi-Fi Audio</p>
+          <div class="rec-card__actions">
+            <a class="cta cta--contained" href="https://www.samsung.com/in/audio-sound/galaxy-buds/galaxy-buds4-pro-white-sm-r630nzwains/">Buy now</a>
+          </div>
+        </article>
+
+        <article id="rec-5" class="rec-card" role="group" aria-roledescription="slide" aria-label="5 of 6">
+          <span class="rec-card__badge">Health AI</span>
+          <div class="rec-card__media">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/Wearables_L1_Product_2-6.png?$176_176_PNG$" alt="Galaxy Ring" width="176" height="176" loading="lazy">
+          </div>
+          <h3 class="rec-card__title">Galaxy Ring</h3>
+          <p class="rec-card__sub">Titanium Black · Sleep &amp; Energy Score</p>
+          <div class="rec-card__actions">
+            <a class="cta cta--contained" href="https://www.samsung.com/in/rings/galaxy-ring/galaxy-ring-titanium-black-size-5-sm-q505nzkains/">Buy now</a>
+          </div>
+        </article>
+
+        <article id="rec-6" class="rec-card" role="group" aria-roledescription="slide" aria-label="6 of 6">
+          <span class="rec-card__badge">Vision AI</span>
+          <div class="rec-card__media">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/gnb/2609/TV_Video__L1_Product_2-7.png?$176_176_PNG$" alt="The Movingstyle 27-inch Smart Monitor" width="176" height="176" loading="lazy">
+          </div>
+          <h3 class="rec-card__title">The Movingstyle</h3>
+          <p class="rec-card__sub">27-inch Portable Wireless Screen</p>
+          <div class="rec-card__actions">
+            <a class="cta cta--contained" href="https://www.samsung.com/in/movable-screens/the-movingstyle/lsm7f-27-inch-ua27lsm7fafxxl/">Buy now</a>
+          </div>
+        </article>
+      </div>
+
+      <nav class="carousel-markers" aria-label="Choose a recommended product">
+        <a class="carousel-marker" href="#rec-1" aria-label="Go to slide 1: Galaxy Z Fold8 Ultra"></a>
+        <a class="carousel-marker" href="#rec-2" aria-label="Go to slide 2: Galaxy S26 Ultra"></a>
+        <a class="carousel-marker" href="#rec-3" aria-label="Go to slide 3: Galaxy Watch Ultra2"></a>
+        <a class="carousel-marker" href="#rec-4" aria-label="Go to slide 4: Galaxy Buds4 Pro"></a>
+        <a class="carousel-marker" href="#rec-5" aria-label="Go to slide 5: Galaxy Ring"></a>
+        <a class="carousel-marker" href="#rec-6" aria-label="Go to slide 6: The Movingstyle"></a>
+      </nav>
+    </section>
+
+    <!-- =================================================================
+         SECTION 8: EXPLORE THE STORIES
+         ================================================================= -->
+    <section class="explore-section" aria-labelledby="explore-heading">
+      <h2 id="explore-heading" class="section-heading">Explore the Stories</h2>
+
+      <div class="explore-grid">
+        <a class="explore-card" href="https://www.samsung.com/in/unpacked/">
+          <div class="explore-card__img-wrap">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/HOME_Explore-Card_Unpacked-Replay_PC_312x312.jpg?$312_312_JPG$" alt="Galaxy Unpacked Replay" width="312" height="312" loading="lazy">
+          </div>
+          <span class="explore-card__title">Unpacked Replay</span>
+        </a>
+
+        <a class="explore-card" href="https://www.samsung.com/in/one-ui/">
+          <div class="explore-card__img-wrap">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/HOME_Explore-Card_One-UI_PC_312x312.jpg?$312_312_JPG$" alt="One UI" width="312" height="312" loading="lazy">
+          </div>
+          <span class="explore-card__title">One UI</span>
+        </a>
+
+        <a class="explore-card" href="https://www.samsung.com/in/mobile/switch-to-galaxy/">
+          <div class="explore-card__img-wrap">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/HOME_Explore-Card_Switch-to-Galaxy_PC_312x312.jpg?$312_312_JPG$" alt="Switch to Galaxy" width="312" height="312" loading="lazy">
+          </div>
+          <span class="explore-card__title">Switch to Galaxy</span>
+        </a>
+
+        <a class="explore-card" href="https://www.samsung.com/in/apps/smart-switch/">
+          <div class="explore-card__img-wrap">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/HOME_Explore-Card_Smart-Switch_PC_312x312.jpg?$312_312_JPG$" alt="Smart Switch" width="312" height="312" loading="lazy">
+          </div>
+          <span class="explore-card__title">Smart Switch</span>
+        </a>
+
+        <a class="explore-card" href="https://www.samsung.com/in/buy-direct-get-more/">
+          <div class="explore-card__img-wrap">
+            <img src="https://images.samsung.com/is/image/samsung/assets/in/f2607/home/Home_Explore_Thumbnail5_BDGM_PC_312x312.jpg?$312_312_JPG$" alt="Buy Direct Get More" width="312" height="312" loading="lazy">
+          </div>
+          <span class="explore-card__title">Buy Direct Get More</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 9: DISCLAIMERS
+         ================================================================= -->
+    <section class="disclaimers" aria-label="Disclaimers">
+      <p>* Source : Omdia , (Since 2006) For general information only; not an endorsement /certification / recommendation; no liability for reliance.</p>
+      <p>*Image simulated. Actual UX/UI may differ. Availability of colors may vary by country or carrier. Products sold separately.</p>
+      <p>*Samsung.com has upgraded. Everything you need to know about this upgrade. <a href="https://www.samsung.com/in/shop-faq/">Learn more</a>.</p>
+      <p>*Images shown here are for representational purpose only, actual may vary. All features, specifications and prices are subject to change without prior notice. Model availability may vary from location to location.</p>
+      <p>*Image simulated. Samsung account login may be required for certain AI features.</p>
+      <p>*Image simulated. Actual UX/UI may differ. Availability of colours, sizes, models, and watch bands may vary by country or carrier. Products sold separately. Running coach program is available on Android phones (Android 10 or above) and requires Samsung Health app (v6.30.2 or above). Samsung account login required. Service only available with Galaxy Watch8 Series or later released Galaxy Watch Series. To use running coach program, user needs to take a running level test and get a level before starting the coach program.</p>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       SECTION 10: SAMSUNG INDIA FOOTER
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- Desktop 5-Column Directory -->
+      <div class="footer-desktop-grid">
+        <div class="footer-col">
+          <h2 class="footer-col__heading">Shop</h2>
+          <ul class="footer-col__list">
+            <li><a href="https://www.samsung.com/in/offer/">Shop Home</a></li>
+            <li><a href="https://www.samsung.com/in/buy-direct-get-more/">Buy Direct Get More</a></li>
+            <li><a href="https://www.samsung.com/in/ai-living/">AI Living</a></li>
+            <li><a href="https://www.samsung.com/in/smartthings/">SmartThings</a></li>
+            <li><a href="https://www.samsung.com/in/offer/samsung-care-plus/">Samsung Care+</a></li>
+            <li><a href="https://www.samsung.com/in/offer/galaxy-forever/">Galaxy Forever</a></li>
+            <li><a href="https://www.samsung.com/in/live-commerce/">Live Shop</a></li>
+            <li><a href="https://www.samsung.com/in/store/corporate/">For Corporate Employees</a></li>
+            <li><a href="https://www.samsung.com/in/store/campus/">For Students &amp; Teachers</a></li>
+            <li><a href="https://www.samsung.com/in/business/">For Bulk purchase</a></li>
+            <li><a href="https://www.samsung.com/in/samsung-experience-store/">Samsung Experience Store</a></li>
+            <li><a href="https://www.samsung.com/in/samsung-bkc/">Samsung BKC</a></li>
+            <li><a href="https://www.samsung.com/in/explore/">Explore</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__heading">Product</h2>
+          <ul class="footer-col__list">
+            <li><a href="https://www.samsung.com/in/smartphones/">Galaxy Smartphone</a></li>
+            <li><a href="https://www.samsung.com/in/tablets/">Galaxy Tab</a></li>
+            <li><a href="https://www.samsung.com/in/computers/all-computers/">Galaxy Book (Laptops)</a></li>
+            <li><a href="https://www.samsung.com/in/watches/">Galaxy Watch</a></li>
+            <li><a href="https://www.samsung.com/in/audio-sound/">Galaxy Buds</a></li>
+            <li><a href="https://www.samsung.com/in/tvs/all-tvs/">TVs</a></li>
+            <li><a href="https://www.samsung.com/in/projectors/all-projectors/">Projectors</a></li>
+            <li><a href="https://www.samsung.com/in/audio-devices/all-audio-devices/">Sound Devices</a></li>
+            <li><a href="https://www.samsung.com/in/refrigerators/all-refrigerators/">Refrigerators</a></li>
+            <li><a href="https://www.samsung.com/in/washers-and-dryers/all-washers-and-dryers/">Washing Machines</a></li>
+            <li><a href="https://www.samsung.com/in/air-conditioners/all-air-conditioners/">Air Conditioners</a></li>
+            <li><a href="https://www.samsung.com/in/cooking-appliances/all-cooking-appliances/">Microwave Ovens</a></li>
+            <li><a href="https://www.samsung.com/in/monitors/all-monitors/">Monitors</a></li>
+            <li><a href="https://www.samsung.com/in/memory-storage/all-memory-storage/">Memory &amp; Storage</a></li>
+            <li><a href="https://www.samsung.com/in/mobile-accessories/all-mobile-accessories/">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__heading">Support</h2>
+          <ul class="footer-col__list">
+            <li><a href="https://www.samsung.com/in/support/">Support Home</a></li>
+            <li><a href="https://www.samsung.com/in/support/user-manuals-and-software/">Manual &amp; Software</a></li>
+            <li><a href="https://www.samsung.com/in/support/search/">Search Support</a></li>
+            <li><a href="https://www.samsung.com/in/support/self-repair/">Self-Repair</a></li>
+            <li><a href="https://www.samsung.com/in/support/warranty/">Warranty Information</a></li>
+            <li><a href="https://www.samsung.com/in/support/service-center/">Service Center</a></li>
+            <li><a href="https://www.samsung.com/in/support/repair-tracking/">Track Repair</a></li>
+            <li><a href="https://www.samsung.com/in/support/your-service/main/">Book a Repair</a></li>
+            <li><a href="https://www.samsung.com/in/offer/samsung-care-plus/">Raise Samsung Care+ Claim</a></li>
+            <li><a href="https://www.samsung.com/in/support/out-of-warranty/">Out of Warranty Repair Charges</a></li>
+            <li><a href="https://www.samsung.com/in/support/spare-part-cost/">Spare Part Cost</a></li>
+            <li><a href="https://www.samsung.com/in/support/contact/">WhatsApp</a></li>
+            <li><a href="https://www.samsung.com/in/support/contact/">Chat</a></li>
+            <li><a href="https://www.samsung.com/in/support/">Digital Service Center</a></li>
+            <li><a href="https://www.samsung.com/in/support/email-the-ceo/">Email the CEO</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__heading">Account</h2>
+          <ul class="footer-col__list">
+            <li><a href="https://www.samsung.com/in/account/">Why Samsung Account</a></li>
+            <li><a href="https://www.samsung.com/in/rewards/">Samsung Rewards</a></li>
+            <li><a href="https://www.samsung.com/in/mypage/orders/">Orders</a></li>
+            <li><a href="https://www.samsung.com/in/mypage/">My Page</a></li>
+            <li><a href="https://www.samsung.com/in/support/product-registration/">Product Registration</a></li>
+            <li><a href="https://www.samsung.com/in/mypage/vouchers/">Vouchers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__heading">Sustainability</h2>
+          <ul class="footer-col__list">
+            <li><a href="https://www.samsung.com/in/sustainability/environment/">Environment</a></li>
+            <li><a href="https://www.samsung.com/in/sustainability/security-and-privacy/">Security &amp; Privacy</a></li>
+            <li><a href="https://www.samsung.com/in/sustainability/accessibility/">Accessibility</a></li>
+            <li><a href="https://www.samsung.com/in/sustainability/diversity-and-inclusion/">Inclusive Workplace</a></li>
+            <li><a href="https://www.samsung.com/in/sustainability/corporate-citizenship/">Corporate Citizenship</a></li>
+            <li><a href="https://www.samsung.com/in/sustainability/overview/">Corporate Sustainability</a></li>
+          </ul>
+
+          <h2 class="footer-col__heading footer-col__heading--spaced">About Us</h2>
+          <ul class="footer-col__list">
+            <li><a href="https://www.samsung.com/in/about-us/company-info/">Company Info</a></li>
+            <li><a href="https://www.samsung.com/in/about-us/business-area/">Business Area</a></li>
+            <li><a href="https://www.samsung.com/in/about-us/brand-identity/">Brand Identity</a></li>
+            <li><a href="https://www.samsung.com/in/about-us/careers/">Careers</a></li>
+            <li><a href="https://www.samsung.com/global/ir/">Investor Relations</a></li>
+            <li><a href="https://news.samsung.com/in/">Newsroom</a></li>
+            <li><a href="https://www.samsung.com/in/about-us/ethics/">Ethics</a></li>
+            <li><a href="https://design.samsung.com/">Samsung Design</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mobile Accordion Footer (< 768px) -->
+      <section class="footer-mobile-accordions" aria-label="Footer Links">
+        <details class="footer-acc__item">
+          <summary class="footer-acc__trigger">Shop</summary>
+          <div class="footer-acc__links">
+            <a href="https://www.samsung.com/in/offer/">Shop Home</a>
+            <a href="https://www.samsung.com/in/buy-direct-get-more/">Buy Direct Get More</a>
+            <a href="https://www.samsung.com/in/ai-living/">AI Living</a>
+            <a href="https://www.samsung.com/in/smartthings/">SmartThings</a>
+            <a href="https://www.samsung.com/in/offer/samsung-care-plus/">Samsung Care+</a>
+            <a href="https://www.samsung.com/in/offer/galaxy-forever/">Galaxy Forever</a>
+            <a href="https://www.samsung.com/in/live-commerce/">Live Shop</a>
+            <a href="https://www.samsung.com/in/store/campus/">For Students &amp; Teachers</a>
+          </div>
+        </details>
+
+        <details class="footer-acc__item">
+          <summary class="footer-acc__trigger">Product</summary>
+          <div class="footer-acc__links">
+            <a href="https://www.samsung.com/in/smartphones/">Galaxy Smartphone</a>
+            <a href="https://www.samsung.com/in/tablets/">Galaxy Tab</a>
+            <a href="https://www.samsung.com/in/computers/all-computers/">Galaxy Book (Laptops)</a>
+            <a href="https://www.samsung.com/in/watches/">Galaxy Watch</a>
+            <a href="https://www.samsung.com/in/audio-sound/">Galaxy Buds</a>
+            <a href="https://www.samsung.com/in/tvs/all-tvs/">TVs</a>
+            <a href="https://www.samsung.com/in/refrigerators/all-refrigerators/">Refrigerators</a>
+            <a href="https://www.samsung.com/in/washers-and-dryers/all-washers-and-dryers/">Washing Machines</a>
+            <a href="https://www.samsung.com/in/air-conditioners/all-air-conditioners/">Air Conditioners</a>
+            <a href="https://www.samsung.com/in/monitors/all-monitors/">Monitors</a>
+          </div>
+        </details>
+
+        <details class="footer-acc__item">
+          <summary class="footer-acc__trigger">Support</summary>
+          <div class="footer-acc__links">
+            <a href="https://www.samsung.com/in/support/">Support Home</a>
+            <a href="https://www.samsung.com/in/support/user-manuals-and-software/">Manual &amp; Software</a>
+            <a href="https://www.samsung.com/in/support/warranty/">Warranty Information</a>
+            <a href="https://www.samsung.com/in/support/service-center/">Service Center</a>
+            <a href="https://www.samsung.com/in/support/repair-tracking/">Track Repair</a>
+            <a href="https://www.samsung.com/in/support/contact/">WhatsApp &amp; Chat</a>
+          </div>
+        </details>
+
+        <details class="footer-acc__item">
+          <summary class="footer-acc__trigger">Account</summary>
+          <div class="footer-acc__links">
+            <a href="https://www.samsung.com/in/account/">Why Samsung Account</a>
+            <a href="https://www.samsung.com/in/rewards/">Samsung Rewards</a>
+            <a href="https://www.samsung.com/in/mypage/orders/">Orders</a>
+            <a href="https://www.samsung.com/in/mypage/">My Page</a>
+            <a href="https://www.samsung.com/in/mypage/vouchers/">Vouchers</a>
+          </div>
+        </details>
+
+        <details class="footer-acc__item">
+          <summary class="footer-acc__trigger">Sustainability</summary>
+          <div class="footer-acc__links">
+            <a href="https://www.samsung.com/in/sustainability/environment/">Environment</a>
+            <a href="https://www.samsung.com/in/sustainability/security-and-privacy/">Security &amp; Privacy</a>
+            <a href="https://www.samsung.com/in/sustainability/accessibility/">Accessibility</a>
+            <a href="https://www.samsung.com/in/sustainability/overview/">Corporate Sustainability</a>
+          </div>
+        </details>
+
+        <details class="footer-acc__item">
+          <summary class="footer-acc__trigger">About Us</summary>
+          <div class="footer-acc__links">
+            <a href="https://www.samsung.com/in/about-us/company-info/">Company Info</a>
+            <a href="https://www.samsung.com/in/about-us/careers/">Careers</a>
+            <a href="https://news.samsung.com/in/">Newsroom</a>
+            <a href="https://www.samsung.com/in/about-us/ethics/">Ethics</a>
+          </div>
+        </details>
+      </section>
+
+      <!-- Legal & Address -->
+      <div class="footer-legal-box">
+        <p>Copyright &#9426; 1995-2026 SAMSUNG All Rights reserved.</p>
+        <p>
+          Please dispose of e-waste and plastic waste responsibly. For more information or e-waste pick up, please call 1800 5 7267864 or
+          <a href="https://www.samsung.com/in/sustainability/environment/e-waste-management/">click here</a> for more details.
+        </p>
+        <p>
+          Registered Office Address: 6th Floor, DLF Centre, Sansad Marg, New Delhi-110001 Corporate Identity Number (CIN): U31900DL1995PTC071387
+        </p>
+      </div>
+
+      <!-- Bottom Region, Legal Links & Socials -->
+      <div class="footer-bottom-bar">
+        <div class="footer-bottom-links">
+          <a class="footer-lang" href="https://www.samsung.com/in/function/ipredirection/ipredirectionLocalList/">India/English</a>
+          <a href="https://www.samsung.com/in/info/privacy/">Privacy</a>
+          <a href="https://www.samsung.com/in/info/legal/">Legal</a>
+          <a href="https://www.samsung.com/in/sustainability/corporate-citizenship/">CSR Policy</a>
+          <a href="https://www.samsung.com/in/info/sitemap/">Sitemap</a>
+        </div>
+
+        <div class="footer-social">
+          <span class="footer-social__label">Stay in the Loop?</span>
+          <div class="footer-social__icons">
+            <a href="https://www.facebook.com/SamsungIndia" aria-label="Samsung India on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.5l.4-3h-2.9V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3z"/></svg>
+            </a>
+            <a href="https://x.com/samsungindia" aria-label="Samsung India on X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 4H21l-6.1 7 7.2 9h-5.6l-4.4-5.7L7 20H4.2l6.5-7.5L3.8 4h5.7l4 5.2L18.2 4zm-1 14.3h1.6L8.7 5.6H7l10.2 12.7z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/samsungindia/" aria-label="Samsung India on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9zM12 7.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zm0 1.8a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm4.8-2.9a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/user/samsungindiatv" aria-label="Samsung India on YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9L15.3 12 10 15.1z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/samsung-india/" aria-label="Samsung India on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM5 10h3v9.5H5V10zm5 0h2.8v1.3h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.1h-3v-4.5c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4v4.6H10V10z"/></svg>
+            </a>
+            <a href="https://www.samsung.com/in/support/contact/" aria-label="Samsung India on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3zm4.8 12.6c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.7-.1-1.3-.4-3-1.4-4.2-2.7-1.1-1.2-1.9-2.5-2.1-3.4-.2-.8 0-1.5.4-1.9.3-.4.8-.5 1.1-.5h.8c.2 0 .5 0 .7.6.2.6.8 1.9.9 2.1.1.2.1.4 0 .6-.2.3-.3.4-.5.6-.2.2-.4.4-.2.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.5 1.5.3.1.5 0 .7-.2.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.3.6.4 0 .2 0 .6-.2 1.1z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
